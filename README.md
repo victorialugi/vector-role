@@ -28,6 +28,7 @@
   hosts: clickhouse
   roles:
     - vector-role
+```
 
 ## License
 
