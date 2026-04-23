@@ -1,0 +1,31 @@
+# Vector configuration template
+data_dir = "{{ vector_data_dir }}"
+
+[sources.system_logs]
+type = "file"
+include = ["/var/log/**/*.log"]
+ignore_older = "24h"
+
+[transforms.parse_logs]
+type = "remap"
+inputs = ["system_logs"]
+source = '''
+  . = parse_json!(.message) ?? .
+'''
+
+[sinks.clickhouse]
+type = "clickhouse"
+inputs = ["parse_logs"]
+endpoint = "http://localhost:8123"
+database = "logs"
+table = "logs"
+compression = "gzip"
+skip_unknown_fields = true
+
+# Опционально: отправка метрик в ClickHouse
+[sinks.clickhouse_metrics]
+type = "clickhouse"
+inputs = ["internal_metrics"]
+endpoint = "http://localhost:8123"
+database = "logs"
+table = "vector_metrics"

@@ -1,0 +1,12 @@
+---
+- name: Restart Vector
+  ansible.builtin.systemd:
+    name: vector
+    state: restarted
+  become: true
+
+- name: Reload Vector
+  ansible.builtin.systemd:
+    name: vector
+    state: reloaded
+  become: true

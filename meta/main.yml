@@ -1,0 +1,19 @@
+---
+dependencies: []
+
+galaxy_info:
+  author: Victoria Luginina
+  description: Vector role for sending logs to ClickHouse
+  company: Netology
+  license: MIT
+  min_ansible_version: "2.10"
+  platforms:
+    - name: EL
+      versions:
+        - 7
+        - 8
+        - 9
+  galaxy_tags:
+    - vector
+    - logging
+    - clickhouse
