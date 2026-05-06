@@ -1,9 +1,9 @@
 # Домашнее задание к занятию "`Тестирование roles`" - `Лугинина Виктория`
    
 ### Задание 1 
-![]()
-![]()
-![]()
+![1.png](https://github.com/victorialugi/vector-role/blob/main/1.png)
+![1.1.png](https://github.com/victorialugi/vector-role/blob/main/1.1.png)
+![1.2.png](https://github.com/victorialugi/vector-role/blob/main/1.2.png)
 
 # Vector Role
 
