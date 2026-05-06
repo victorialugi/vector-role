@@ -1,0 +1,24 @@
+---
+dependency:
+  name: galaxy
+
+driver:
+  name: docker
+
+platforms:
+  - name: ubuntu2204
+    image: ubuntu:22.04
+    pre_build_image: true
+    privileged: true
+    cgroupns_mode: host
+    user: root
+
+provisioner:
+  name: ansible
+  config_options:
+    defaults:
+      roles_path: ../../..
+      remote_tmp: /tmp/ansible
+
+verifier:
+  name: ansible

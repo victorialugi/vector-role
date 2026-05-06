@@ -1,0 +1,28 @@
+---
+- name: Verify
+  hosts: all
+  become: true
+  tasks:
+    - name: Check Vector is installed
+      ansible.builtin.command: vector --version
+      register: vector_version
+      changed_when: false
+
+    - name: Check Vector service is running
+      ansible.builtin.systemd:
+        name: vector
+        state: started
+      register: vector_service
+
+    - name: Check config file exists
+      ansible.builtin.stat:
+        path: /etc/vector/vector.toml
+      register: config_file
+
+    - name: Assert Vector is working
+      ansible.builtin.assert:
+        that:
+          - vector_version.rc == 0
+          - vector_service.status.ActiveState == "active"
+          - config_file.stat.exists
+        msg: "Vector is not installed or not running correctly"

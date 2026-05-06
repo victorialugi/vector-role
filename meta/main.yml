@@ -2,9 +2,10 @@
 dependencies: []
 
 galaxy_info:
+  role_name: vector
+  namespace: victoria_luginina
   author: Victoria Luginina
-  description: Vector role for sending logs to ClickHouse
-  company: Netology
+  description: Install and configure Vector
   license: MIT
   min_ansible_version: "2.10"
   platforms:
@@ -13,7 +14,9 @@ galaxy_info:
         - 7
         - 8
         - 9
+    - name: Ubuntu
+      versions:
+        - 22.04
   galaxy_tags:
     - vector
     - logging
-    - clickhouse
